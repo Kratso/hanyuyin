@@ -1,0 +1,32 @@
+{
+  "name": "hanyuyin",
+  "version": "1.0.0",
+  "description": "Mandarin pronunciation tester: tones, tone sandhi and sounds, in the browser",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kratso/hanyuyin.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Kratso/hanyuyin/issues"
+  },
+  "homepage": "https://github.com/Kratso/hanyuyin#readme",
+  "dependencies": {
+    "onnxruntime-web": "^1.31.1",
+    "pinyin-pro": "^3.29.5"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}

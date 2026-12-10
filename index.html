@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>汉语音 · Mandarin pronunciation tester</title>
+    <meta name="description" content="Read a Mandarin text aloud and get feedback on tones, tone sandhi and sounds. Runs entirely in your browser." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>音</text></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo">汉语音</span>
+        <span class="tag">Mandarin pronunciation tester</span>
+      </div>
+      <div class="model" id="model-status" aria-live="polite"></div>
+    </header>
+
+    <main>
+      <section class="card" id="input-card">
+        <h2><span class="step">1</span> Text to read</h2>
+        <textarea id="text" rows="4" spellcheck="false" placeholder="Paste or type Chinese text, e.g. 你好，我很高兴认识你。"></textarea>
+        <div class="row">
+          <div class="samples" id="samples"></div>
+        </div>
+      </section>
+
+      <section class="card" id="expected-card">
+        <div class="card-head">
+          <h2><span class="step">2</span> Expected reading</h2>
+          <div class="legend">
+            <span class="t1">ˉ 1</span><span class="t2">ˊ 2</span><span class="t3">ˇ 3</span><span class="t4">ˋ 4</span><span class="t5">· light</span>
+            <span class="changed-key">changed by sandhi</span>
+          </div>
+        </div>
+        <div id="expected" class="syllables"></div>
+        <p class="hint" id="expected-hint">Tap a syllable to see why it is read that way.</p>
+        <div id="syl-note" class="note" hidden></div>
+      </section>
+
+      <section class="card" id="record-card">
+        <h2><span class="step">3</span> Read it aloud</h2>
+        <div class="controls">
+          <button id="rec" class="primary big" type="button"><span class="dot"></span><span id="rec-label">Record</span></button>
+          <div class="meter" aria-hidden="true"><div id="meter-fill"></div></div>
+          <button id="tts" type="button" class="ghost">Hear a browser voice</button>
+          <label class="ghost file">Use an audio file<input id="file" type="file" accept="audio/*" hidden /></label>
+        </div>
+        <p class="hint">Read the whole text at your normal pace. Headphones aren't needed; a quiet room helps.</p>
+      </section>
+
+      <section class="card" id="result-card" hidden>
+        <div class="card-head">
+          <h2><span class="step">4</span> Results</h2>
+          <div class="scores" id="scores"></div>
+        </div>
+        <div id="rescore-banner" class="banner" hidden></div>
+        <div id="results" class="syllables results"></div>
+        <canvas id="overview" class="overview" height="160"></canvas>
+        <div id="detail" class="detail" hidden></div>
+      </section>
+    </main>
+
+    <footer>
+      Everything runs in your browser; your voice never leaves this device. Sound checks use the
+      <a href="https://github.com/lingjzhu/charsiu" target="_blank" rel="noopener">Charsiu</a> Mandarin phone model
+      (<a href="https://huggingface.co/mnaoizyyy/charsiu-js-models" target="_blank" rel="noopener">ONNX export</a>), downloaded once and cached.
+      <a href="https://github.com/Kratso/hanyuyin" target="_blank" rel="noopener">Source</a>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
